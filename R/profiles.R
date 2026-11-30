@@ -97,7 +97,12 @@ metaprofile.bigWig <- function(bed, bw.plus, bw.minus = NULL, step = 1,
                                name = "Signal",
                                matrix.op = NULL, matrix.args = list(),
                                profile.op = subsampled.quantiles.metaprofile,
-                               profile.args = list()) {
+                               profile.args = list(), ...) {
+  # Merge ... into profile.args for backward compatibility:
+  # old API forwarded ... to profile.op (e.g. alpha=0.05 for confinterval.metaprofile).
+  extra <- list(...)
+  if (length(extra) > 0L)
+    profile.args <- c(profile.args, extra)
   #
   # 1. collect data
   N <- dim(bed)[2]

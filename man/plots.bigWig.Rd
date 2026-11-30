@@ -36,8 +36,10 @@
 
 \examples{
 bw <- load.bigWig(system.file("extdata", "test_probe_bp.bigWig", package = "bigWig"))
-bed <- data.frame(chrom = "chrP", start = 0L, end = 50L)
-prof <- metaprofile.bigWig(bed, bw)
+# Use 20 regions so subsampled.quantiles.metaprofile has enough rows
+starts <- seq(0L, 95L, 5L)
+bed <- data.frame(chrom = "chrP", start = starts, end = starts + 5L)
+prof <- metaprofile.bigWig(bed, bw, profile.args = list(n.samples = 50L))
 plot(prof)
 unload.bigWig(bw)
 }
