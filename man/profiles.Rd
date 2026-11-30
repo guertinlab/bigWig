@@ -18,8 +18,10 @@ confinterval.metaprofile(mat, alpha = 0.05)
 
 bootstrapped.confinterval.metaprofile(mat, alpha = 0.05, n.samples = 300)
 
-metaprofile.bigWig(bed, bw.plus, bw.minus = NULL, step = 1, name = "Signal", 
-                   matrix.op = NULL, profile.op = subsampled.quantiles.metaprofile, ...)
+metaprofile.bigWig(bed, bw.plus, bw.minus = NULL, step = 1, name = "Signal",
+                   matrix.op = NULL, matrix.args = list(),
+                   profile.op = subsampled.quantiles.metaprofile,
+                   profile.args = list(), ...)
 
 }
 \arguments{
@@ -34,7 +36,9 @@ metaprofile.bigWig(bed, bw.plus, bw.minus = NULL, step = 1, name = "Signal",
   \item{step}{step size in base pairs.}
   \item{name}{character vector describing the data.}
   \item{matrix.op}{matrix scalling function to apply to the data.}
+  \item{matrix.args}{list of additional arguments passed to \code{matrix.op} (beyond \code{mat} and \code{step}, which are always passed).}
   \item{profile.op}{summary profile funcion.}
+  \item{profile.args}{list of additional arguments passed to \code{profile.op} (beyond \code{mat}).}
   \item{...}{extra arguments to be passed to matrix.op and/or profile.op.}
 }
 
