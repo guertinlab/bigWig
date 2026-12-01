@@ -1,7 +1,7 @@
 Package: bigWig
 Type: Package
 Title: R Interface to Query UCSC BigWig Files
-Version: 0.99.14
+Version: 0.99.15
 Date: 2026-10-26
 Authors@R: c(
     person("Andre L.", "Martins", role = "aut",
@@ -17,15 +17,16 @@ Description: R interface to query UCSC bigWig files using UCSC Genome Browser
     to remote files. Provides probe-level and base-pair resolution queries,
     strand-aware metaprofile computation, and mappability correction via
     bwMap objects.
-biocViews: Coverage, DataImport, Sequencing, Visualization
+biocViews: Coverage, DataImport, Sequencing, Visualization, ChIPSeq, ATACSeq, Transcription
 Imports: boot
-Depends: R (>= 4.5.0)
+Depends: R (>= 4.6.0)
 Suggests: knitr, rmarkdown, bookdown, testthat (>= 3.0.0)
 VignetteBuilder: knitr
 License: BSD_3_clause + file LICENSE
 Encoding: UTF-8
+BiocType: Software
 NeedsCompilation: yes
-OS_type: unix
-SystemRequirements: GNU make
+Config/Bioconductor/UnsupportedPlatforms: windows
+SystemRequirements: GNU make, zlib, pthreads, OpenSSL
 URL: https://github.com/guertinlab/bigWig
 BugReports: https://github.com/guertinlab/bigWig/issues

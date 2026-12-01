@@ -4,3 +4,9 @@
 *.o
 .Rhistory
 .RData
+# jkweb build artefacts
+src/jkweb/lib/aarch64/
+src/jkweb/lib/x86_64/
+src/jkweb/lib/arm64/
+src/jkweb/lib/i386/
+inst/lib/

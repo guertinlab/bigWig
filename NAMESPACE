@@ -3,7 +3,6 @@ export(load.bigWig)
 export(unload.bigWig)
 export(query.bigWig)
 
-export(print.bigWig)
 S3method(print, bigWig)
 
 export(foreach.bed)
@@ -17,7 +16,6 @@ export(bed6.step.probeQuery.bigWig)
 
 export(load.bwMap)
 export(unload.bwMap)
-export(print.bwMap)
 S3method(print, bwMap)
 
 export(region.bpQuery.bwMap)
@@ -48,8 +46,7 @@ export(subsampled.quantiles.metaprofile)
 export(confinterval.metaprofile)
 export(bootstrapped.confinterval.metaprofile)
 export(metaprofile.bigWig)
-export(plot.metaprofile)
 S3method(plot, metaprofile)
 
 importFrom("graphics", "lines", "polygon", "plot")
-importFrom("stats", "pnorm", "quantile", "sd")
+importFrom("stats", "qnorm", "quantile", "sd")
