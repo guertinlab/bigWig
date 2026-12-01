@@ -139,10 +139,10 @@ bw$basesCovered
 ```
 
 ### print.bigWig
-`print.bigWig(bw)` is used to print all of the attributes contained within the object. The function displays information about the _bigWig_ instance in the same format as the UCSC command line tool _bigWigInfo_.
+`print(bw)` is used to print all of the attributes contained within the object. The function displays information about the _bigWig_ instance in the same format as the UCSC command line tool _bigWigInfo_.
 
 ```{r eval=TRUE}
-print.bigWig(bw)
+print(bw)
 ```
 * __arguments__
   + `bw` is the pointer of the underlying _C_ object created in `load.bigWig`
@@ -1188,7 +1188,7 @@ metaprofile.bigWig(bedTSSwindow, plusPRO, bw.minus = minusPRO,
 
 ```{r eval=FALSE}
 
-plot.metaprofile(x, minus.profile = NULL, X0 = x$X0,
+plot(x, minus.profile = NULL, X0 = x$X0,
       draw.error = TRUE, col = c("red", "blue", "lightgrey", "lightgrey"),
       ylim = NULL, xlim = NULL, xlab = "Distance (bp)", ylab = x$name)
 ```
@@ -1219,7 +1219,7 @@ y = metaprofile.bigWig(bedTSSwindow, minusPRO, bw.minus = plusPRO,
                  profile.op = bootstrapped.confinterval.metaprofile,
                  alpha=0.05, n.samples=1000)
 
-plot.metaprofile(x, minus.profile = y, X0 = 275,
+plot(x, minus.profile = y, X0 = 275,
       draw.error = TRUE, col = c("red", "blue", "lightgrey", "lightgrey"),
       ylim = NULL, xlim = c(-225,225), xlab = "Distance (bp)",
       ylab = "PRO-seq signal")
@@ -1327,7 +1327,7 @@ composite.min = metaprofile.bigWig(bedTSSwindow, minusPRO,
                  profile.op = bootstrapped.confinterval.metaprofile,
                  alpha = 0.05, n.samples = 200)
 
-plot.metaprofile(composite.plus, minus.profile = composite.min, X0 = 255,
+plot(composite.plus, minus.profile = composite.min, X0 = 255,
       draw.error = TRUE, col = c("red", "blue", "lightgrey", "lightgrey"),
       xlab = "Distance (bp)", ylab = "PRO-seq signal")
 
